@@ -2,6 +2,15 @@
 
 What changed in Parallax, newest first. Dates are when the work was committed; the git history has the detail.
 
+## 2026-11-28
+
+- **Demo accounts are safe to reset.** `seed_demo_users --reset` now also turns a deactivated demo account back
+  on, so a demo account switched off on the admin page can be fixed before class with one command.
+- **The account scripts are tested.** `create_user`, `set_role` and `seed_demo_users` now have tests for
+  password rules, duplicate accounts, unknown emails and the production guard.
+- **Promo video plan** in [docs/promo-video.md](docs/promo-video.md): message, brand, numbers and a 60-second
+  storyboard.
+
 ## 2026-11-26
 
 - **Fairer search limit.** Two prior-work searches sent at the same moment could both take the last free slot
