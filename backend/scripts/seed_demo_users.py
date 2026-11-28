@@ -1,7 +1,7 @@
 """Create the demo accounts used in class demos and the frontend README.
 
     python -m scripts.seed_demo_users            # uses DEMO_PASSWORD or Parallax#2026
-    python -m scripts.seed_demo_users --reset    # also resets their passwords
+    python -m scripts.seed_demo_users --reset    # also resets their passwords and reactivates them
 
 Refuses to run when APP_ENV=production.
 """
@@ -37,7 +37,9 @@ DEMO_USERS = (
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--reset", action="store_true", help="reset passwords of existing demo users")
+    parser.add_argument(
+        "--reset", action="store_true", help="reset passwords of existing demo users and reactivate them"
+    )
     args = parser.parse_args()
 
     if get_settings().app_env == "production":
@@ -53,6 +55,7 @@ def main() -> int:
                 print(f"created  {data['email']} / {data['university_id']}")
             elif args.reset:
                 user.password_hash = hash_password(password)
+                user.is_active = True
                 print(f"reset    {data['email']}")
             else:
                 print(f"exists   {data['email']}")
