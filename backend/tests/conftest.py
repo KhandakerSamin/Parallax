@@ -17,6 +17,15 @@ from app.main import app as fastapi_app
 STRONG_PASSWORD = "Parallax#2026"
 
 
+def promote(db: Session, email: str, role) -> None:
+    """Give an account a role that sign-up can't, as an admin would."""
+    from app.models import User
+
+    user = db.query(User).filter_by(email=email).one()
+    user.role = role
+    db.commit()
+
+
 @pytest.fixture(scope="session")
 def engine(tmp_path_factory):
     url = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{tmp_path_factory.mktemp('db') / 'test.db'}"

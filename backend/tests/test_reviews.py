@@ -4,7 +4,7 @@ import httpx
 import pytest
 
 from app.models import Role, User
-from tests.conftest import STRONG_PASSWORD
+from tests.conftest import STRONG_PASSWORD, promote
 from tests.test_reports import TEXT, result
 
 
@@ -51,7 +51,8 @@ def setup(client, ai, db):
     register(client, "Rahim Uddin", "rahim@diu.edu.bd", "221-35-456")
     ai["result"] = result(overall=0.9)
     second = analyze(client, "Rahim's report")
-    register(client, "Dr. Reviewer", "reviewer@diu.edu.bd", "STAFF-0042", role="reviewer")
+    register(client, "Dr. Reviewer", "reviewer@diu.edu.bd", "STAFF-0042")
+    promote(db, "reviewer@diu.edu.bd", Role.reviewer)
     return {"first": first, "second": second}
 
 
@@ -140,3 +141,26 @@ def test_admins_are_reviewers_too(client, setup, db):
     admin.role = Role.admin
     db.commit()
     assert client.get("/api/v1/reviews").status_code == 200
+
+
+def test_a_reviewer_cannot_review_their_own_report(client, setup):
+    own = analyze(client, "The reviewer's own report")
+    response = client.put(f"/api/v1/reports/{own}/review", json={"status": "cleared"})
+    assert response.status_code == 403
+    assert response.json()["message"] == "You can't review your own report. Another reviewer has to decide on it."
+    assert client.get(f"/api/v1/reports/{own}").json()["report"]["reviewStatus"] == "pending"
+
+
+def test_sign_up_cannot_choose_the_reviewer_role(client):
+    client.cookies.clear()
+    body = {
+        "name": "Not A Reviewer",
+        "email": "claims-reviewer@diu.edu.bd",
+        "universityId": "221-35-777",
+        "role": "reviewer",
+        "department": "Software Engineering",
+        "password": STRONG_PASSWORD,
+    }
+    response = client.post("/api/v1/auth/register", json=body)
+    assert response.status_code == 400
+    assert response.json()["field"] == "role"

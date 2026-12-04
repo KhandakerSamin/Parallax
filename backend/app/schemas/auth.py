@@ -71,7 +71,7 @@ class ProfileFields(CamelModel):
     @classmethod
     def _self_signup_role(cls, value: Role) -> Role:
         if value not in SELF_SIGNUP_ROLES:
-            raise ValueError("You can register as a student or a reviewer.")
+            raise ValueError("New accounts are student accounts. An admin gives reviewer and other roles.")
         return value
 
     @field_validator("department")

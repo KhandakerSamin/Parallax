@@ -47,7 +47,7 @@ def _client(request: Request) -> tuple[str | None, str | None]:
     responses={400: {"model": ErrorResponse}, 409: {"model": ErrorResponse}},
 )
 def register(body: RegisterRequest, request: Request, response: Response, db: DbSession) -> UserResponse:
-    """Create a student or reviewer account and sign it in."""
+    """Create a student account and sign it in. Other roles are given by an admin."""
     try:
         user = auth_service.register_user(db, body)
     except auth_service.DuplicateAccountError as exc:

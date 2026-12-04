@@ -19,8 +19,9 @@ class Role(str, enum.Enum):  # noqa: UP042 (StrEnum needs Python 3.11)
 # Roles that may see every report and record review decisions.
 REVIEWER_ROLES = (Role.reviewer, Role.admin, Role.super_admin)
 
-# Roles a person may pick when registering; the others are granted by an admin.
-SELF_SIGNUP_ROLES = (Role.student, Role.reviewer)
+# Roles a person may pick when registering. Every other role is granted by an admin, because
+# sign-up does not prove who owns the email: a self-chosen reviewer could read every report.
+SELF_SIGNUP_ROLES = (Role.student,)
 
 
 class User(Base):

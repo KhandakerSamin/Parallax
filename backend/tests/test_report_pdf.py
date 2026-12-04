@@ -5,8 +5,9 @@ from urllib.parse import unquote
 import httpx
 import pytest
 
+from app.models import Role
 from app.services import report_pdf
-from tests.conftest import STRONG_PASSWORD
+from tests.conftest import STRONG_PASSWORD, promote
 
 TEXT = " ".join(["মেশিন লার্নিংয়ে ডেটা ভারসাম্যহীনতা একটি সাধারণ সমস্যা, and Parallax compares reports."] * 4)
 
@@ -97,8 +98,9 @@ def test_owner_downloads_a_pdf(client, report_id):
     assert response.headers["cache-control"] == "private, no-store"
 
 
-def test_reviewer_downloads_any_report(client, report_id):
-    register(client, "Dr. Reviewer", "reviewer@diu.edu.bd", "STAFF-0042", role="reviewer")
+def test_reviewer_downloads_any_report(client, report_id, db):
+    register(client, "Dr. Reviewer", "reviewer@diu.edu.bd", "STAFF-0042")
+    promote(db, "reviewer@diu.edu.bd", Role.reviewer)
     assert client.get(pdf_url(report_id)).status_code == 200
 
 

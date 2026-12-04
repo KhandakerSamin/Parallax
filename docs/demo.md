@@ -12,7 +12,7 @@ similarity for a person to review. It never decides that something is plagiarism
    after a quiet period can take a minute while the model loads; open it 5 minutes before class.
 3. Prepare three browser windows (use a private window for each, so the sign-ins do not mix):
    - **Student**: a DIU account with the student role
-   - **Reviewer**: a DIU account with the reviewer role (sign up and pick "Reviewer")
+   - **Reviewer**: `reviewer@diu.edu.bd`, or any account an admin has made a reviewer (sign-up only creates students)
    - **Admin**: your own account, after `MAKE-ADMIN.bat`
 4. Have the demo report ready: `Parallax-Demo-Report.pdf`, built by `python -m scripts.make_demo_report` in
    `backend/`. It has a known answer: **Moderate, about 21%**, with *Restaurant Management System* (8053) as the

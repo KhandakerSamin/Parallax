@@ -139,6 +139,8 @@ def review_report(report_id: str, body: ReviewRequest, user: CurrentUser, db: Db
     report = report_service.get_report(db, user, report_id)
     if report is None:
         raise ApiError(404, NOT_FOUND)
+    if report.user_id == user.id:
+        raise ApiError(403, "You can't review your own report. Another reviewer has to decide on it.")
     report = report_service.record_review(db, report, user, body.status, body.note)
     return ReportResponse(report=ReportSummary.model_validate(report), result=report.result)
 

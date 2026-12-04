@@ -86,6 +86,7 @@ def test_register_rejects_duplicate_university_id(client, registered):
         ({"email": "not-an-email"}, "email"),
         ({"password": "password"}, "password"),
         ({"role": "admin"}, "role"),
+        ({"role": "reviewer"}, "role"),
         ({"department": "Astrology"}, "department"),
         ({"universityId": "a b"}, "universityId"),
         ({"name": "A"}, "name"),

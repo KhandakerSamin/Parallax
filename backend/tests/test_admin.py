@@ -2,8 +2,8 @@
 
 import pytest
 
-from app.models import Role, User
-from tests.conftest import STRONG_PASSWORD
+from app.models import Role
+from tests.conftest import STRONG_PASSWORD, promote
 
 ADMIN = "/api/v1/admin"
 
@@ -33,19 +33,14 @@ def sign_in(client, email):
     )
 
 
-def promote(db, email, role):
-    user = db.query(User).filter_by(email=email).one()
-    user.role = role
-    db.commit()
-
-
 @pytest.fixture
 def people(client, db):
     ids = {
         "student": register(client, "Nusrat Jahan", "nusrat@diu.edu.bd", "221-35-123"),
-        "reviewer": register(client, "Dr. Reviewer", "reviewer@diu.edu.bd", "STAFF-0042", role="reviewer"),
+        "reviewer": register(client, "Dr. Reviewer", "reviewer@diu.edu.bd", "STAFF-0042"),
         "admin": register(client, "Site Admin", "admin@diu.edu.bd", "STAFF-0001"),
     }
+    promote(db, "reviewer@diu.edu.bd", Role.reviewer)
     promote(db, "admin@diu.edu.bd", Role.admin)
     sign_in(client, "admin@diu.edu.bd")
     return ids
