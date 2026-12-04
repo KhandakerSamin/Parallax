@@ -1,8 +1,8 @@
 export const ROLES = ["student", "reviewer", "researcher", "admin", "super_admin"] as const;
 export type Role = (typeof ROLES)[number];
 
-/** Roles a person can pick at sign-up. Other roles are assigned by an admin. */
-export const SELF_SIGNUP_ROLES = ["student", "reviewer"] as const satisfies readonly Role[];
+/** Roles a person can pick at sign-up. Other roles are assigned by an admin (the API enforces this). */
+export const SELF_SIGNUP_ROLES = ["student"] as const satisfies readonly Role[];
 
 export const ROLE_LABELS: Record<Role, string> = {
   student: "Student",

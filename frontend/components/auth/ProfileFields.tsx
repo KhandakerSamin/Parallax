@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpenCheck, GraduationCap } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import { Select } from "@/components/ui/select";
 import { DEPARTMENTS } from "@/lib/auth/config";
 import type { SELF_SIGNUP_ROLES } from "@/lib/auth/types";
@@ -15,12 +15,6 @@ const ROLE_OPTIONS = [
     icon: GraduationCap,
     desc: "Check work, explore prior projects",
   },
-  {
-    value: "reviewer",
-    label: "Reviewer",
-    icon: BookOpenCheck,
-    desc: "Inspect matches, record decisions",
-  },
 ] as const;
 
 type RoleFieldProps = {
@@ -30,12 +24,12 @@ type RoleFieldProps = {
   disabled?: boolean;
 };
 
-/** Student / reviewer choice as two radio cards. */
+/** The account type. Sign-up creates students; an admin gives every other role. */
 export function RoleField({ name, value, onChange, disabled }: RoleFieldProps) {
   return (
     <fieldset className="space-y-2">
       <legend className="text-sm font-medium">Role</legend>
-      <div role="radiogroup" aria-label="Role" className="grid grid-cols-2 gap-3">
+      <div role="radiogroup" aria-label="Role" className="grid grid-cols-1 gap-3">
         {ROLE_OPTIONS.map((opt) => {
           const checked = value === opt.value;
           return (
@@ -68,7 +62,7 @@ export function RoleField({ name, value, onChange, disabled }: RoleFieldProps) {
         })}
       </div>
       <p className="text-muted-foreground text-xs">
-        Researcher and admin roles are assigned by an administrator.
+        Reviewer, researcher and admin roles are given by an administrator after you sign up.
       </p>
     </fieldset>
   );

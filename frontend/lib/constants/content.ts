@@ -72,7 +72,7 @@ export const PERSPECTIVES: readonly Perspective[] = [
     color: "var(--lexical)",
     soft: "var(--lexical-soft)",
     measures: "Shared words and phrases: the surface overlap a reader notices first.",
-    method: "TF-IDF vectors compared with cosine similarity.",
+    method: "Runs of five words (shingles) matched sentence by sentence.",
   },
   {
     key: "semantic",
@@ -89,8 +89,8 @@ export const PERSPECTIVES: readonly Perspective[] = [
     icon: Fingerprint,
     color: "var(--concept)",
     soft: "var(--concept-soft)",
-    measures: "The same project idea: domain, problem, users, inputs, methods, outputs, platform.",
-    method: "A structured project fingerprint compared field by field.",
+    measures: "The same project idea, seen in the distinctive terms both reports use.",
+    method: "TF-IDF key terms compared with cosine similarity; common words count for little.",
   },
   {
     key: "structural",
@@ -98,8 +98,8 @@ export const PERSPECTIVES: readonly Perspective[] = [
     icon: Boxes,
     color: "var(--structural)",
     soft: "var(--structural-soft)",
-    measures: "The same system design, built from the same components wired the same way.",
-    method: "An architecture fingerprint of components and their connections.",
+    measures: "The same report outline: matching chapters and headings in the same order.",
+    method: "Heading outlines aligned in order, with the shared DIU template weighted down.",
   },
 ] as const;
 
@@ -400,7 +400,7 @@ export const ROLES = [
     color: "var(--lexical)",
     points: [
       "Analyze documents and read the evidence",
-      "Evaluate the engine on planted reuse and labelled pairs",
+      "Explore related prior work across the DIU corpus",
     ],
   },
   {
@@ -420,10 +420,10 @@ export const ROLES = [
 export const RESEARCH = {
   title: "Measured against human judgment.",
   intro:
-    "Every model is evaluated on document pairs labelled by human annotators. We publish what we measure, and nothing before it is measured.",
+    "Models were compared on hand-labelled passage pairs, and the engine is tested on planted reuse with known answers. Human labelling of real report pairs is in progress. We publish what we measure, and nothing before it is measured.",
   status: "Planted-reuse test: 100% of pasted copies found · human labelling in progress",
   models: [
-    { name: "TF-IDF", note: "Lexical baseline" },
+    { name: "Word shingles", note: "Lexical: copied wording" },
     { name: "paraphrase-multilingual-MiniLM-L12-v2", note: "Compact multilingual embeddings" },
     { name: "multilingual-e5", note: "Multilingual retrieval embeddings" },
     { name: "LaBSE", note: "Chosen: clearest gap between related and unrelated pairs" },
